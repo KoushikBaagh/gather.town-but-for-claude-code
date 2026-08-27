@@ -1,0 +1,18 @@
+{
+  "name": "mario-office",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @mario-office/shared",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "server": "npm run dev -w @mario-office/server",
+    "web": "npm run dev -w @mario-office/web",
+    "collector": "npm run dev -w @mario-office/collector",
+    "fake": "npm run fake -w @mario-office/collector"
+  }
+}
